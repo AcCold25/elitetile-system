@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteTile | Premium Installation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'media',
+          theme: {
+            extend: {
+              colors: { brand: '#2c3e50' }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <nav class="p-6 flex justify-between items-center border-b dark:border-slate-800">
+        <h1 class="text-2xl font-bold tracking-tighter uppercase">Elite<span class="text-blue-600">Tile</span></h1>
+        <div class="space-x-6 hidden md:block">
+            <a href="#gallery" class="hover:text-blue-500">Gallery</a>
+            <a href="#register" class="hover:text-blue-500">Services</a>
+            <button onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})" class="bg-blue-600 text-white px-5 py-2 rounded-sm font-medium">Register Service</button>
+        </div>
+    </nav>
+
+    <header class="py-20 px-6 max-w-6xl mx-auto text-center">
+        <span class="text-blue-600 font-semibold tracking-widest uppercase text-sm">Precision in Every Inch</span>
+        <h2 class="text-5xl md:text-7xl font-extrabold mt-4 mb-6">Premium Tiling for Modern Living.</h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            From luxury marble bathrooms to durable outdoor patios. Register your project today for a professional consultation.
+        </p>
+    </header>
+
+    <div class="max-w-4xl mx-auto p-8 my-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl">
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold border-b pb-4 border-slate-100 dark:border-slate-800">Project Estimator</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Room Dimensions (Feet)</label>
+                        <div class="flex gap-4">
+                            <input type="number" id="width" placeholder="Width" class="w-1/2 p-3 rounded bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="number" id="length" placeholder="Length" class="w-1/2 p-3 rounded bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tile Size (Inches)</label>
+                        <select id="tileSize" class="w-full p-3 rounded bg-slate-50 dark:bg-slate-800 border dark:border-slate-700 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="144">12" x 12" (Standard)</option>
+                            <option value="576">24" x 24" (Large Format)</option>
+                            <option value="72">6" x 12" (Subway)</option>
+                            <option value="288">12" x 24" (Modern)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                        <input type="checkbox" id="waste" checked class="w-5 h-5 accent-blue-600">
+                        <label for="waste" class="text-sm font-medium">Include 10% Waste Factor (Recommended)</label>
+                    </div>
+                    <button onclick="calculateTile()" class="w-full bg-slate-900 dark:bg-blue-600 text-white font-bold py-4 rounded-lg hover:opacity-90 transition transform active:scale-95">
+                        Calculate Materials
+                    </button>
+                </div>
+            </div>
+            <div id="results" class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-8 flex flex-col justify-center border border-dashed border-slate-300 dark:border-slate-700">
+                <div class="text-center space-y-4">
+                    <p class="text-slate-500 dark:text-slate-400">Total Area Needed</p>
+                    <div class="text-6xl font-black text-blue-600">
+                        <span id="sqftDisplay">0</span><span class="text-2xl ml-1">sqft</span>
+                    </div>
+                    <div class="pt-6 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-slate-400">Total Tiles</p>
+                            <p id="tileCount" class="text-xl font-bold">0</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-slate-400">Est. Boxes</p>
+                            <p id="boxCount" class="text-xl font-bold">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="gallery" class="py-20 px-6 bg-slate-50 dark:bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12">Curated Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-xl aspect-[4/5]">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1615529328331-f8917597711f?auto=format&fit=crop&w=800')] bg-cover bg-center transition duration-500 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <span class="text-xs bg-blue-600 px-2 py-1 mb-2 inline-block uppercase">Marble</span>
+                        <h3 class="text-xl font-bold">Carrara Premium</h3>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl aspect-[4/5]">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800')] bg-cover bg-center transition duration-500 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <span class="text-xs bg-blue-600 px-2 py-1 mb-2 inline-block uppercase">Modern</span>
+                        <h3 class="text-xl font-bold">Slate Porcelain</h3>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl aspect-[4/5]">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800')] bg-cover bg-center transition duration-500 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <span class="text-xs bg-blue-600 px-2 py-1 mb-2 inline-block uppercase">Pattern</span>
+                        <h3 class="text-xl font-bold">Geometric Tile</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="py-24 px-6 border-t dark:border-slate-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold italic mb-4">Start Your Transformation</h2>
+                <p class="text-slate-500">Connect with an EliteTile specialist.</p>
+            </div>
+            <form id="bookingForm" class="grid md:grid-cols-2 gap-8 bg-white dark:bg-slate-900 p-10 rounded-3xl shadow-2xl border dark:border-slate-800">
+                <div class="space-y-4">
+                    <h4 class="font-bold text-blue-600 uppercase text-xs">Client Info</h4>
+                    <input type="text" id="fullName" placeholder="Full Name" required class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="email" id="email" placeholder="Email Address" required class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-blue-600 uppercase text-xs">Project Details</h4>
+                    <select id="serviceType" class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                        <option>Residential Installation</option>
+                        <option>Commercial/Corporate</option>
+                        <option>Restoration & Repair</option>
+                    </select>
+                    <input type="text" id="finalSqft" placeholder="Estimated Sq. Ft." class="w-full p-4 rounded-xl bg-slate-100 dark:bg-slate-700 font-bold text-blue-600 outline-none" readonly>
+                    <textarea id="vision" placeholder="Project vision..." rows="3" class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl shadow-lg transition transform hover:-translate-y-1">
+                    Confirm Consultation Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // 1. Calculation Logic
+        function calculateTile() {
+            const w = parseFloat(document.getElementById('width').value) || 0;
+            const l = parseFloat(document.getElementById('length').value) || 0;
+            const tileSizeSqIn = parseFloat(document.getElementById('tileSize').value);
+            const includeWaste = document.getElementById('waste').checked;
+
+            let area = w * l;
+            if (includeWaste) area *= 1.10;
+
+            const areaInInches = area * 144;
+            const tilesNeeded = Math.ceil(areaInInches / tileSizeSqIn);
+            const boxesNeeded = Math.ceil(tilesNeeded / 10);
+
+            document.getElementById('sqftDisplay').innerText = area.toFixed(1);
+            document.getElementById('tileCount').innerText = tilesNeeded.toLocaleString();
+            document.getElementById('boxCount').innerText = boxesNeeded;
+            
+            // Sync with the registration form
+            document.getElementById('finalSqft').value = area.toFixed(1) + " sq. ft. estimated";
+        }
+
+        // 2. Form Submission to Java Backend
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Verify they used the calculator
+            if (!document.getElementById('finalSqft').value) {
+                alert("Please use the Project Estimator first!");
+                return;
+            }
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                serviceType: document.getElementById('serviceType').value,
+                sqft: document.getElementById('finalSqft').value,
+                vision: document.getElementById('vision').value
+            };
+
+            try {
+                // Change 'localhost:8080' to your domain when you deploy!
+                const response = await fetch('http://localhost:8080/api/v1/projects/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert("Success! Your consultation is requested.");
+                    e.target.reset();
+                    document.getElementById('sqftDisplay').innerText = "0";
+                } else {
+                    alert("Server error. Please try again later.");
+                }
+            } catch (err) {
+                alert("Could not connect to the Java server. Is it running?");
+            }
+        });
+    </script>
+</body>
+</html>
